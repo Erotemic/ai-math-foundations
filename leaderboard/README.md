@@ -17,6 +17,7 @@ Olympiad, competition and textbook problems with fixed Lean statements: prove th
 | Leanstral 1.5 | Open | 100 | — | — | — | Agent | 2026-12-12 | [Mistral AI blog](https://mistral.ai/news/leanstral-1-5) |
 | Goedel-Architect (+ NL) (DeepSeek-V4-Flash; Gemini 3.1 Pro NL proofs) | Closed | 100 | 244/244 | — | — | Agent | 2026-12-12 | [Goedel-Architect](https://arxiv.org/abs/2606.06468) |
 | Seed-Prover | Closed | 99.6 | — | — | — | Whole proof | 2026-12-12 | [Seed-Prover](https://arxiv.org/abs/2507.23726) |
+| EasyProver (Fable-5) | Closed | 99.6 | — | 1 | — | Agent | 2026-12-12 | [Scaling Lean Theorem Proving for Real-Worl…](https://arxiv.org/abs/2610.38174) |
 | Hilbert (Gemini 2.5 Pro) + Goedel-Prover-V2-32B | Closed | 99.2 | — | — | — | Informal + formal | 2026-12-12 | [Hilbert](https://arxiv.org/abs/2509.22819) |
 | MechMath-Hard (Gemini 3.1 Pro) | Closed | 99.2 | 242/244 | — | — | Informal + formal | 2026-12-12 | [MechMath](https://arxiv.org/abs/2603.24465) |
 | Goedel-Architect (DeepSeek-V4-Flash) | Open | 99.2 | 242/244 | 1 | — | Agent | 2026-12-12 | [Goedel-Architect](https://arxiv.org/abs/2606.06468) |
@@ -79,6 +80,7 @@ Olympiad, competition and textbook problems with fixed Lean statements: prove th
 | DeepSeek-Prover-V2-671B | Open | 86.6 | — | 1024 | — | Whole proof | 2026-12-12 | [DeepSeek-Prover-V2](https://arxiv.org/abs/2504.21801) |
 | Goedel-Prover-V2-8B | Open | 86.5 | — | 128 | 30k | Whole proof | 2026-12-12 | [Goedel-Prover-V2](https://arxiv.org/abs/2508.03613) |
 | Prover Agent (Goedel-Prover-V2-8B) | Open | 86.2 | — | — | — | Agent | 2026-12-12 | [Reward-Oracle MCTS](https://arxiv.org/abs/2608.28639) |
+| GDEPO-Prover-8B (Goedel-Prover-V2-8B trained with GDEPO) | Closed | 86.2 | — | — | — | Whole proof | 2026-12-12 | [GDEPO paper v4](https://arxiv.org/abs/2601.06795) |
 | OProver-8B | Open | 86.2 | — | 32 | — | Whole proof | 2026-12-12 | [OProver](https://arxiv.org/abs/2605.17283) |
 | BFS-Prover-V2-32B | Open | 86.1 | — | — | — | Tree search | 2026-12-12 | [BFS-Prover-V2](https://arxiv.org/abs/2509.06493) |
 | Reward-Oracle MCTS agent (generator Goedel-Prover-V2-8B, decomposer Goedel-Prover-V2-8B, critic DeepSeek-Prover-V2-7B) | Open | 86.1 | — | — | 16384 | Tree search | 2026-12-12 | [Reward-Oracle MCTS](https://arxiv.org/abs/2608.28639) |
@@ -231,6 +233,7 @@ The 244-problem validation split of the same Lean 4 port. Fewer systems report i
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Leanstral 1.5 | Open | 100 | — | — | — | Agent | 2026-12-12 | [Mistral AI blog](https://mistral.ai/news/leanstral-1-5) |
+| Seed-Prover (medium setting, heavy setting on the last problem) | Closed | 100 | — | — | — | Whole proof | 2026-12-12 | [Seed-Prover](https://arxiv.org/abs/2507.23726) |
 | Seed-Prover | Closed | 99.6 | — | — | — | Whole proof | 2026-12-12 | [Seed-Prover](https://arxiv.org/abs/2507.23726) |
 | BFS-Prover-V2-32B w/ Planner (Gemini2.5-Pro) | Closed | 95.49 | — | — | — | Tree search | 2026-12-12 | [BFS-Prover-V2](https://arxiv.org/abs/2509.06493) |
 | DeepSeek-Prover-V2-671B | Open | 90.6 | 221/244 | — | — | Whole proof + subgoal curriculum | 2026-12-12 | [DeepSeek-Prover-V2](https://arxiv.org/abs/2504.21801) |
@@ -439,25 +442,22 @@ Putnam competition problems, [Lean 4 track](https://github.com/trishullab/Putnam
 | Qwen3.5-35B-Midtrain + SFT | Closed | 36.1 | — | 8 | — | Agent | 2026-12-12 | [daVinci-Prover](https://arxiv.org/abs/2611.16433) |
 | Qwen3.5-35B-Base + SFT | Closed | 35.8 | — | 8 | — | Agent | 2026-12-12 | [daVinci-Prover](https://arxiv.org/abs/2611.16433) |
 | LongCat-Flash-Prover (sketch-proof mode w/ TIR) | Open | 35.8 | — | 32 | — | Agent | 2026-12-12 | [LongCat-Flash-Prover](https://arxiv.org/abs/2603.21065) |
-| Qwen3.5-9B-Midtrain + SFT (daVinci-Prover 9B) | Open | 35.3 | — | 8 | — | Agent | 2026-12-12 | [daVinci-Prover](https://arxiv.org/abs/2611.16433) |
-| Qwen3.5-9B-Base + SFT | Closed | 32.3 | — | 8 | — | Agent | 2026-12-12 | [daVinci-Prover](https://arxiv.org/abs/2611.16433) |
+| Goedel Value (Goedel-Prover-V2-32B after compiler-feedback expert iteration, value-guided tree search) | Closed | 34.44 | — | 64 | — | Tree search | 2026-12-12 | [Compile to Compress](https://arxiv.org/abs/2604.18587) |
+| Goedel Random (Goedel-Prover-V2-32B after compiler-feedback expert iteration, random tree search) | Closed | 30.28 | — | 64 | — | Tree search | 2026-12-12 | [Compile to Compress](https://arxiv.org/abs/2604.18587) |
 | LongCat-Flash-Prover (whole-proof mode w/ TIR) | Open | 27.5 | — | 32 | — | Agent | 2026-12-12 | [LongCat-Flash-Prover](https://arxiv.org/abs/2603.21065) |
 | OProver-32B | Open | 22.8 | — | 32 | — | Whole proof + self-correction | 2026-12-12 | [OProver](https://arxiv.org/abs/2605.17283) |
 | OProver-8B | Open | 21.7 | — | 32 | — | Whole proof + self-correction | 2026-12-12 | [OProver](https://arxiv.org/abs/2605.17283) |
 | Goedel-Prover-V2-32B | Open | 20.28 | 73/360 | 32 | 40k | Whole proof + self-correction | 2026-12-12 | [Goedel-Prover-V2](https://arxiv.org/abs/2508.03613) |
+| GDEPO-Prover-8B (Goedel-Prover-V2-8B trained with GDEPO) | Closed | 18.06 | 65/360 | — | — | Whole proof | 2026-12-12 | [GDEPO](https://arxiv.org/abs/2601.06795) |
 | LongCat-Flash-Prover (whole-proof mode) | Open | 16.9 | — | 32 | — | Whole proof | 2026-12-12 | [LongCat-Flash-Prover](https://arxiv.org/abs/2603.21065) |
 | Goedel-Prover-V2-32B | Open | 16.67 | 60/360 | 32 | 30k | Whole proof | 2026-12-12 | [Goedel-Prover-V2](https://arxiv.org/abs/2508.03613) |
 | Goedel-Prover-V2-32B | Open | 16 | — | 32 | — | Whole proof | 2026-12-12 | [OProver](https://arxiv.org/abs/2605.17283) |
-| DeepSeek-V3.2 | Open | 14.7 | — | 32 | — | Whole proof | 2026-12-12 | [LongCat-Flash-Prover](https://arxiv.org/abs/2603.21065) |
+| Goedel-Prover-V2-32B | Open | 14.72 | — | 64 | — | Whole proof | 2026-12-12 | [Compile to Compress](https://arxiv.org/abs/2604.18587) |
 | DeepSeek-Prover-V2-671B | Open | 13.89 | 50/360 | 32 | — | Whole proof | 2026-12-12 | [Goedel-Prover-V2](https://arxiv.org/abs/2508.03613) |
-| Kimina-Prover-72B | Open | 13.1 | — | 32 | — | Whole proof | 2026-12-12 | [LongCat-Flash-Prover](https://arxiv.org/abs/2603.21065) |
 | Spark-Prover-X1-7B | Closed | 11.1 | — | 32 | — | Whole proof | 2026-12-12 | [Spark-Prover-X1](https://arxiv.org/abs/2511.13043) |
 | Goedel-Prover-V2-8B | Open | 10.8 | — | 32 | — | Whole proof | 2026-12-12 | [Spark-Prover-X1](https://arxiv.org/abs/2511.13043) |
 | DeepSeek-Prover-V2-7B | Open | 8.9 | — | 32 | — | Whole proof | 2026-12-12 | [Spark-Prover-X1](https://arxiv.org/abs/2511.13043) |
-| Kimina-Prover-8B | Open | 8.6 | — | 32 | — | Whole proof | 2026-12-12 | [LongCat-Flash-Prover](https://arxiv.org/abs/2603.21065) |
 | Kimina-Prover-Distill-8B | Open | 8.1 | — | 32 | — | Whole proof | 2026-12-12 | [Spark-Prover-X1](https://arxiv.org/abs/2511.13043) |
-| Kimi-K2.5 | Open | 7.5 | — | 32 | — | Whole proof | 2026-12-12 | [LongCat-Flash-Prover](https://arxiv.org/abs/2603.21065) |
-| Gemini-3 Pro | Closed | 3.9 | — | 32 | — | Whole proof | 2026-12-12 | [LongCat-Flash-Prover](https://arxiv.org/abs/2603.21065) |
 
 ### FormalMATH · Lite
 
@@ -561,11 +561,25 @@ The 425-problem Lite subset of [FormalMATH](https://github.com/Sphere-AI-Lab/For
 
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LEAP (Claude Opus 4.8) | Closed | 50 | — | — | — | Agent | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
+| ProofEvolve (Claude Opus 4.8) | Closed | 49 | — | — | — | Agent | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
+| Hilbert (Claude Opus 4.8) | Closed | 49 | — | — | — | Informal + formal | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
+| AxProver (Claude Opus 4.8) | Closed | 47 | — | — | — | Agent | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
+| Aristotle method reproduction (Claude Opus 4.8 base, not the Harmonic service) | Closed | 40 | — | — | — | Agent | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
+| ReAct (Claude Opus 4.8) | Closed | 27 | — | — | — | Agent | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
+| GPT-5.5 | Closed | 13 | — | 16 | — | Whole proof | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
+| Gemini 3.1 Pro | Closed | 10 | — | 16 | — | Whole proof | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
+| Claude Opus 4.8 | Closed | 10 | — | 16 | — | Whole proof | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
+| Goedel-Prover-V2-32B | Open | 10 | 10/100 | 32 | — | Whole proof | 2026-12-12 | [Discover And Prove](https://arxiv.org/abs/2604.15839) |
 | DeepSeek-Prover-V2-671B | Open | 8 | 8/100 | 16 | — | Whole proof | 2026-12-12 | [DeepSeek-Prover-V2](https://arxiv.org/abs/2504.21801) |
+| Kimina-Prover-Preview-72B | Closed | 8 | 8/100 | 32 | — | Whole proof | 2026-12-12 | [Discover And Prove](https://arxiv.org/abs/2604.15839) |
 | Kimina-Prover-Preview-72B | Closed | 7 | 7/100 | 16 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
+| Claude Sonnet 4.6 | Closed | 6.7 | — | 16 | — | Whole proof | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
 | Kimina-Prover-Preview-72B | Closed | 6 | 6/100 | 8 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
 | DeepSeek-Prover-V2-7B | Open | 6 | 6/100 | 16 | — | Whole proof | 2026-12-12 | [DeepSeek-Prover-V2](https://arxiv.org/abs/2504.21801) |
 | Gemini-2.5-pro-preview | Closed | 4 | 4/100 | 16 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
+| Claude Haiku 4.5 | Closed | 3.3 | — | 16 | — | Whole proof | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
+| Goedel-Prover-SFT | Open | 3 | 3/100 | 32 | — | Whole proof | 2026-12-12 | [Discover And Prove](https://arxiv.org/abs/2604.15839) |
 | Kimina-Prover-Preview-72B | Closed | 2 | 2/100 | 1 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
 | o1 | Closed | 2 | 2/100 | 8 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
 | QwQ-32B | Open | 2 | 2/100 | 8 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
@@ -576,6 +590,7 @@ The 425-problem Lite subset of [FormalMATH](https://github.com/Sphere-AI-Lab/For
 | QwQ-32B | Open | 2 | 2/100 | 16 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
 | Claude-3.7-Sonnet-thinking | Closed | 2 | 2/100 | 16 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
 | DeepSeek-R1 | Open | 2 | 2/100 | 16 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
+| DeepSeek-Prover-V1.5 (variant not stated) | Open | 2 | 2/100 | 32 | — | Whole proof | 2026-12-12 | [Discover And Prove](https://arxiv.org/abs/2604.15839) |
 | o3-mini | Closed | 1 | 1/100 | 8 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
 | o3-mini | Closed | 1 | 1/100 | 16 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
 | o1 | Closed | 0 | 0/100 | 1 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
@@ -593,6 +608,7 @@ The 425-problem Lite subset of [FormalMATH](https://github.com/Sphere-AI-Lab/For
 | Goedel-Prover-SFT | Open | 0 | 0/100 | 16 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
 | STP | Open | 0 | 0/100 | 16 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
 | Leanabell-Prover-GD-RL | Open | 0 | 0/100 | 16 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
+| Goedel-Prover-V2-32B | Open | 0 | — | 16 | — | Whole proof | 2026-12-12 | [ProofEvolve](https://arxiv.org/abs/2608.26334) |
 
 ### CombiBench · without solution
 
@@ -600,6 +616,8 @@ The same 100 problems where the prover also has to supply the answer.
 
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DAP w/ Agent (GPT-OSS-120B + Goedel-Prover-V2-32B) | Open | 9 | 9/100 | 32 | — | Informal + formal | 2026-12-12 | [Discover And Prove](https://arxiv.org/abs/2604.15839) |
+| Kimina-Prover-Preview-72B | Closed | 8 | 8/100 | 32 | — | Whole proof | 2026-12-12 | [Discover And Prove](https://arxiv.org/abs/2604.15839) |
 | Kimina-Prover-Preview-72B | Closed | 7 | 7/100 | 16 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
 | Kimina-Prover-Preview-72B | Closed | 4 | 4/100 | 8 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
 | Gemini-2.5-pro-preview | Closed | 3 | 3/100 | 16 | — | Whole proof | 2026-12-12 | [CombiBench](https://arxiv.org/abs/2505.03171) |
@@ -766,6 +784,12 @@ Problems of IMO 2026 proved in Lean, as reported by each system’s authors.
 | HOA (Kimi-K3) | Open | 100 | 6/6 | — | — | Agent | 2026-12-12 | [Humanize Olympiad Agents](https://arxiv.org/abs/2610.13632) |
 | Humanfia (GPT-5.6 Sol) | Closed | 100 | 6/6 | — | — | Agent | 2026-12-12 | [h1](https://arxiv.org/abs/2610.35962) |
 | Magenta (K2-Horizon-7B reasoner + Leanstral-1.5 prover) | Open | 100 | 6/6 | — | — | Informal + formal | 2026-12-12 | [Magenta](https://arxiv.org/abs/2609.11319) |
+| Midas Prover 1.2 (Midas Intelligence) | Closed | 100 | 6/6 | — | — | not stated | 2026-12-12 | [midas-intelligence/IMO2026 GitHub README](https://github.com/midas-intelligence/IMO2026) |
+| EonMath (MechMath agent team) | Closed | 100 | 6/6 | — | — | Informal + formal | 2026-12-12 | [MechMath/IMO2026 GitHub README](https://github.com/MechMath/IMO2026) |
+| Pramaana Labs Hardy prover + Panini autoformalizer (own statements) | Closed | 100 | 6/6 | — | — | Agent | 2026-12-12 | [pramaana-labs/imo2026-lean GitHub README](https://github.com/pramaana-labs/imo2026-lean) |
+| Pramaana Labs Hardy prover (Axiom Math statements) | Closed | 100 | 6/6 | — | — | Agent | 2026-12-12 | [pramaana-labs/imo2026-lean GitHub README](https://github.com/pramaana-labs/imo2026-lean) |
+| Dirac (Boundless Intuition) | Closed | 100 | 6/6 | — | — | Agent | 2026-12-12 | [Boundless-Intuition/IMO2026 GitHub README](https://github.com/Boundless-Intuition/IMO2026) |
+| GPT-5.6 Sol (Ultracode mode, independent run) | Closed | 100 | 6/6 | — | — | Agent | 2026-12-12 | [junaid-hasan/2026_problems GitHub README](https://github.com/junaid-hasan/2026_problems) |
 | Maestro (Opus 5) | Closed | 100 | 6/6 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
 | Maestro (Fable 5) | Closed | 100 | 6/6 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
 | Codex (GPT-5.6 Sol, plain agent) | Closed | 100 | 6/6 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
@@ -778,6 +802,7 @@ Problems of IMO 2026 proved in Lean, as reported by each system’s authors.
 | Eureka (DeepSeek-V4.1-Flash) | Open | 83.3 | 5/6 | — | — | Agent | 2026-12-12 | [Eureka](https://arxiv.org/abs/2611.41292) |
 | Claude Code (Opus 5, plain agent) | Closed | 66.67 | 4/6 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
 | Claude Code (Fable 5, plain agent) | Closed | 66.67 | 4/6 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
+| Midas Prover 1.1 (Midas Intelligence) | Closed | 50 | 3/6 | — | — | not stated | 2026-12-12 | [midas-intelligence/IMO2026 GitHub README](https://github.com/midas-intelligence/IMO2026) |
 | Claude Code (Opus 4.8, plain agent) | Closed | 16.67 | 1/6 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
 
 ### Lean-IMO-Bench
@@ -794,6 +819,10 @@ Problems of IMO 2026 proved in Lean, as reported by each system’s authors.
 | Codex (GPT-5.6 Sol, plain agent) | Closed | 93.33 | 56/60 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
 | Claude Code (Fable 5, plain agent) | Closed | 85 | 51/60 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
 | Claude Code (Opus 4.8, plain agent) | Closed | 76.67 | 46/60 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
+| LEAP (Gemini 3.1 Pro) | Closed | 70 | 42/60 | 2 | — | Agent | 2026-12-12 | [IMO-Bench site](https://imobench.github.io/) |
+| Aristotle (Harmonic) | Closed | 48 | 29/60 | 2 | — | Informal + formal | 2026-12-12 | [LEAP paper v3](https://arxiv.org/abs/2606.03303) |
+| Gemini 3.1 Pro (one-shot proof generation) | Closed | 11.6 | 7/60 | 128 | — | Whole proof | 2026-12-12 | [IMO-Bench site](https://imobench.github.io/) |
+| Goedel-Prover-V2-32B | Open | 5 | 3/60 | 128 | — | Whole proof | 2026-12-12 | [LEAP paper v3](https://arxiv.org/abs/2606.03303) |
 
 ## Research math
 
@@ -839,6 +868,7 @@ Graduate algebra, category theory, theoretical CS and conjectures from recent pa
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Goedel-Prover-V3 | Open | 95 | 95/100 | 1 | 2M | Agent | 2026-12-12 | [Goedel-Prover-V3 project page](https://princeton-pli.github.io/Goedel-Prover-V3/) |
 | Leanstral 1.5 | Open | 87 | — | 8 | — | Agent | 2026-12-12 | [Leanstral technical report](https://github.com/mistralai/LeanstralSafeVerify/blob/main/LeanstralReport.pdf) |
+| LeanGraphSearch (reasoning mode, failure memory) + Gemini 3.1 Pro | Closed | 81 | 81/100 | — | — | Whole proof | 2026-12-12 | [Lean Graph Search for Formal Theorem Provi…](https://arxiv.org/abs/2610.22339) |
 | Seed-Prover 1.5 (high, full system) | Closed | 80 | — | — | — | Agent | 2026-12-12 | [Seed-Prover 1.5](https://arxiv.org/abs/2512.17260) |
 | Leanstral 1.5 | Open | 78 | — | 2 | — | Agent | 2026-12-12 | [Leanstral technical report](https://github.com/mistralai/LeanstralSafeVerify/blob/main/LeanstralReport.pdf) |
 | AxProverBase (Claude Opus 4.5, 32k thinking, 50 iterations) | Closed | 66 | — | 1 | — | Agent | 2026-12-12 | [AxProverBase](https://arxiv.org/abs/2602.24273) |
@@ -888,9 +918,9 @@ Graduate algebra, category theory, theoretical CS and conjectures from recent pa
 | Seed-Prover 1.5 (agentic prover only) | Closed | 10 | 10/100 | — | — | Agent | 2026-12-12 | [Seed-Prover 1.5](https://arxiv.org/abs/2512.17260) |
 | Seed-Prover 1.0 (medium) | Closed | 9 | 9/100 | — | — | test-time workflow (medium) | 2026-12-12 | [Seed-Prover 1.5](https://arxiv.org/abs/2512.17260) |
 | o3 | Closed | 0 | — | 64 | — | Whole proof | 2026-12-12 | [FATE](https://arxiv.org/abs/2511.02872) |
-| Claude-Sonnet-4 | Closed | 0 | — | 64 | — | Whole proof | 2026-12-12 | [FATE](https://arxiv.org/abs/2511.02872) |
+| DeepSeek-R1 | Open | 0 | — | 64 | — | Whole proof | 2026-12-12 | [FATE](https://arxiv.org/abs/2511.02872) |
+| Qwen3-235B-A22B-Thinking | Open | 0 | — | 64 | — | Whole proof | 2026-12-12 | [FATE](https://arxiv.org/abs/2511.02872) |
 | DeepSeek-Prover-V2-671B | Open | 0 | — | 64 | — | Whole proof | 2026-12-12 | [FATE](https://arxiv.org/abs/2511.02872) |
-| Kimina-Prover-72B | Open | 0 | — | 64 | — | Whole proof | 2026-12-12 | [FATE](https://arxiv.org/abs/2511.02872) |
 
 ### ArXivLean · Mar 2026
 
@@ -1131,7 +1161,12 @@ Vals AI’s [Proof Bench](https://github.com/vals-ai/proof-bench) v1.1, 100 priv
 | GPT-5.6 Sol (Codex) | Closed | 34.78 | 8/23 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
 | Claude Code (h1 authors' rerun, Claude Opus 4.6, /goal) | Closed | 30.43 | 7/23 | 1 | — | Agent | 2026-12-12 | [h1](https://arxiv.org/abs/2610.35962) |
 | Claude Opus 4.8 (Claude Code) | Closed | 30.43 | 7/23 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
+| Claude Code (Skills) (math.inc run) | Closed | 21.74 | 5/23 | 1 | — | Agent | 2026-12-12 | [Math Inc FormalQualBench page](https://web.archive.org/web/20260910174946/https://www.math.inc/formalqualbench) |
+| Codex (math.inc run) | Closed | 21.74 | 5/23 | 1 | — | Agent | 2026-12-12 | [Math Inc FormalQualBench page](https://web.archive.org/web/20260910174946/https://www.math.inc/formalqualbench) |
+| opencode (Opus, Skills + MCP) (math.inc run) | Closed | 21.74 | 5/23 | 1 | — | Agent | 2026-12-12 | [Math Inc FormalQualBench page](https://web.archive.org/web/20260910174946/https://www.math.inc/formalqualbench) |
 | Claude Code (math.inc run, Claude Opus 4.6) | Closed | 17.39 | 4/23 | 1 | — | Agent | 2026-12-12 | [h1](https://arxiv.org/abs/2610.35962) |
+| Claude Code (MCP) (math.inc run) | Closed | 13.04 | 3/23 | 1 | — | Agent | 2026-12-12 | [Math Inc FormalQualBench page](https://web.archive.org/web/20260910174946/https://www.math.inc/formalqualbench) |
+| Codex (Skills + MCP CLI) (math.inc run) | Closed | 13.04 | 3/23 | 1 | — | Agent | 2026-12-12 | [Math Inc FormalQualBench page](https://web.archive.org/web/20260910174946/https://www.math.inc/formalqualbench) |
 
 ### FormalTCS
 
@@ -1139,6 +1174,8 @@ Theoretical computer science theorems from [FormalTCS](https://github.com/zirui-
 
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Fyan (DeepSeek-V4.1-Flash) | Open | 60.1 | 86/143 | 1 | — | Agent | 2026-12-12 | [Fyan](https://arxiv.org/abs/2609.39228) |
+| General-purpose agent harness (DeepSeek-V4.1-Flash), Fyan control | Open | 48.3 | 69/143 | 1 | — | Agent | 2026-12-12 | [Fyan](https://arxiv.org/abs/2609.39228) |
 | Claude Opus-5 (Claude Code) | Closed | 28.7 | — | 8 | — | Agent | 2026-12-12 | [FormalTCS](https://arxiv.org/abs/2608.20153) |
 | GPT-5.6 sol (Codex) | Closed | 26.6 | — | 8 | — | Agent | 2026-12-12 | [FormalTCS](https://arxiv.org/abs/2608.20153) |
 | Claude Sonnet-5 (Claude Code) | Closed | 23.8 | — | 8 | — | Agent | 2026-12-12 | [FormalTCS](https://arxiv.org/abs/2608.20153) |
@@ -1158,10 +1195,8 @@ Prove that a given implementation meets its specification on the 189 tasks of [V
 
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Aleph Prover (Logical Intelligence) | Closed | 100 | — | — | — | Agent | 2026-12-12 | [Logical Intelligence blog](https://logicalintelligence.com/blog/aleph-leading-benchmarks) |
 | CoCo-Prover (GPT-5.6-Terra) | Closed | 100 | — | — | — | Agent | 2026-12-12 | [CoCo-Prover](https://arxiv.org/abs/2610.09681) |
 | CoCo-Prover (DeepSeek-V4-Flash) | — | 100 | — | — | — | Agent | 2026-12-12 | [CoCo-Prover](https://arxiv.org/abs/2610.09681) |
-| EasyProver (Anthropic Fable-5) | Closed | 100 | 189/189 | 1 | — | Agent | 2026-12-12 | [EasyProver paper: Scaling Lean Theorem Pro…](https://arxiv.org/abs/2610.38174) |
 | Eureka (DeepSeek-V4.1-Flash) | Open | 99.5 | 188/189 | — | — | Agent | 2026-12-12 | [Eureka](https://arxiv.org/abs/2611.41292) |
 | Humanize (GPT-5.6-Terra) | Closed | 98.9 | — | — | — | Agent | 2026-12-12 | [CoCo-Prover](https://arxiv.org/abs/2610.09681) |
 | CoCo-Prover (Gemini-3.5-Flash) | Closed | 98.4 | — | — | — | Agent | 2026-12-12 | [CoCo-Prover](https://arxiv.org/abs/2610.09681) |
@@ -1185,16 +1220,33 @@ Write the implementation from the description; pass@1 means it compiles and pass
 
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| AuXSpec-9B-RL | Open | 97.4 | — | 4 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| AuXSpec-27B-RL | Open | 93.7 | — | 4 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| AuXSpec-9B-RL | Open | 89.8 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| AuXSpec-27B-RL | Open | 89.7 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
 | o3 | Closed | 72.6 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
 | Claude Opus 4.0 | Closed | 66.7 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
 | o4-mini | Closed | 61.4 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
+| Qwen3-Coder-30B-A3B + VeriSpecGen SFT Full | — | 61.2 | — | 1 | 10k | direct generation (fine-tuned) | 2026-12-12 | [VeriSpecGen](https://arxiv.org/abs/2604.10392) |
+| AuXSpec-27B-SFT | — | 58.7 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| Qwen3-Coder-30B-A3B + VeriSpecGen SFT No-Test (VeriSpecGen-30B-A3B) | — | 58.7 | — | 1 | 10k | direct generation (fine-tuned) | 2026-12-12 | [VeriSpecGen](https://arxiv.org/abs/2604.10392) |
+| Claude-Opus-5 | Closed | 57 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
 | GPT-4.1 | Closed | 56.4 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
 | GPT-4o | Closed | 45.7 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
 | Claude Sonnet 3.7 | Closed | 44.2 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
 | Gemini 2.5 Flash (preview 04-17) | Closed | 36.5 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
+| AuXSpec-9B-SFT | — | 36.5 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
 | DeepSeek-V3-0324 | Open | 36 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
+| Kimi-K3 | — | 34 | — | 1 | — | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| DeepSeek-V4-Pro | — | 32.3 | — | 1 | — | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
 | GPT-4o-mini | Closed | 28.6 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
+| Qwen3.5-9B | — | 25.3 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| Claude-Sonnet-5 | Closed | 20.2 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| GPT-5.6-Luna | Closed | 20.2 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
 | Qwen3-235B-A22B-FP8 | Open | 20 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
+| GPT-5.6-Sol | Closed | 16.3 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| DeepSeek-V4-Flash | — | 6.5 | — | 1 | — | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| Qwen3.8-27B | — | 4.2 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
 
 ### Verina · specification
 
@@ -1202,16 +1254,23 @@ Write pre- and postconditions that are both sound and complete, pass@1.
 
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| AuXSpec-9B-RL | Open | 90.5 | — | 4 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| AuXSpec-27B-RL | Open | 90.5 | — | 4 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| VeriSpecGen (Claude Opus 4.5) | Closed | 86.6 | — | 1 | 10k | iterative refinement (requirement-traced tests) | 2026-12-12 | [VeriSpecGen](https://arxiv.org/abs/2604.10392) |
+| AuXSpec-27B-RL | Open | 84.5 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| Claude-Opus-5 | Closed | 77.8 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| AuXSpec-9B-RL | Open | 73.7 | — | 1 | 16384 | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| VeriSpecGen (Claude Sonnet 4.5) | Closed | 72 | — | 1 | 10k | iterative refinement (requirement-traced tests) | 2026-12-12 | [VeriSpecGen](https://arxiv.org/abs/2604.10392) |
+| Kimi-K3 | — | 69.2 | — | 1 | — | direct generation | 2026-12-12 | [AuXSpec](https://arxiv.org/abs/2611.21421) |
+| VeriSpecGen (Qwen3-Coder-480B-A35B) | Open | 68.5 | — | 1 | 10k | iterative refinement (requirement-traced tests) | 2026-12-12 | [VeriSpecGen](https://arxiv.org/abs/2604.10392) |
+| Claude Sonnet 5 | Closed | 63.5 | — | 1 | — | direct generation (single shot) | 2026-12-12 | [Eliciting Specifications: When Does Intera…](https://arxiv.org/abs/2610.22382) |
+| Claude Sonnet 4.6 | Closed | 60.3 | — | 1 | — | direct generation (single shot) | 2026-12-12 | [Eliciting Specifications: When Does Intera…](https://arxiv.org/abs/2610.22382) |
+| Gemini 3.8 Flash | Closed | 59.8 | — | 1 | — | direct generation (single shot) | 2026-12-12 | [Eliciting Specifications: When Does Intera…](https://arxiv.org/abs/2610.22382) |
+| GPT-5.6 | Closed | 59.3 | — | 1 | — | direct generation (single shot) | 2026-12-12 | [Eliciting Specifications: When Does Intera…](https://arxiv.org/abs/2610.22382) |
 | o3 | Closed | 52.3 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
 | o4-mini | Closed | 51 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
 | Claude Opus 4.0 | Closed | 47.6 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
 | Claude Sonnet 3.7 | Closed | 45.6 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
-| Gemini 2.5 Flash (preview 04-17) | Closed | 45 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
-| GPT-4.1 | Closed | 42.6 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
-| GPT-4o | Closed | 36.5 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
-| DeepSeek-V3-0324 | Open | 34.7 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
-| GPT-4o-mini | Closed | 22.4 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
-| Qwen3-235B-A22B-FP8 | Open | 15.9 | — | 1 | 10k | Whole proof | 2026-12-12 | [VERINA](https://arxiv.org/abs/2505.23135) |
 
 ### Verina · end to end
 
@@ -1236,11 +1295,23 @@ Write an implementation and its correctness proof against the given specificatio
 
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Code (Claude Opus 4.8, high effort) | Closed | 100 | 189/189 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (Claude Opus 4.8, high effort) | Closed | 100 | 189/189 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Claude Code (Claude Opus 5, high effort) | Closed | 100 | 189/189 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (Claude Opus 5, high effort) | Closed | 100 | 189/189 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Claude Code (Claude Fable 5, high effort) | Closed | 100 | 189/189 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (Claude Fable 5, high effort) | Closed | 100 | 189/189 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Codex (GPT-5.6 Sol, high effort) | Closed | 100 | 189/189 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (GPT-5.6 Sol, high effort) | Closed | 100 | 189/189 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (GPT-5.4) | Closed | 99.47 | 188/189 | 1 | — | Agent | 2026-12-12 | [Maestro](https://arxiv.org/abs/2610.25920) |
+| IDS (Codex, GPT-5.4) | Closed | 93.12 | 176/189 | — | — | Agent | 2026-12-12 | [Inductive Deductive Synthesis](https://arxiv.org/abs/2605.23109) |
+| Claude Code (Claude Opus 4.6) | Closed | 78.84 | 149/189 | — | — | Agent | 2026-12-12 | [Inductive Deductive Synthesis](https://arxiv.org/abs/2605.23109) |
 | P3 (Codex-GPT-5.5) | Closed | 77.2 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | P3 (Claude-Opus-4.7) | Closed | 74.6 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | P3 (Claude-Sonnet-4.6) | Closed | 73 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | PLAIN (Codex-GPT-5.5) | Closed | 72 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | P3 (Gemini-3-Pro) | Closed | 72 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
+| Codex (GPT-5.4) | Closed | 71.96 | 136/189 | — | — | Agent | 2026-12-12 | [Inductive Deductive Synthesis](https://arxiv.org/abs/2605.23109) |
 | PLAIN (Claude-Opus-4.7) | Closed | 68.8 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | SEQ (Claude-Opus-4.7) | Closed | 68.3 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | SEQ (Codex-GPT-5.5) | Closed | 67.7 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
@@ -1323,30 +1394,20 @@ Proof only, on implementations another model wrote (GPT-5.2 in the Goedel-Code-P
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Eureka (DeepSeek-V4.1-Flash) | Open | 100 | 77/77 | — | — | Agent | 2026-12-12 | [Eureka](https://arxiv.org/abs/2611.41292) |
-| EasyProver (Anthropic Fable-5) | Closed | 100 | 77/77 | 1 | — | Agent | 2026-12-12 | [EasyProver paper: Scaling Lean Theorem Pro…](https://arxiv.org/abs/2610.38174) |
+| Maestro (Claude Opus 5, high effort) | Closed | 98.7 | 76/77 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (Claude Opus 4.8, high effort) | Closed | 97.4 | 75/77 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (Claude Fable 5, high effort) | Closed | 97.4 | 75/77 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (GPT-5.6 Sol, high effort) | Closed | 97.4 | 75/77 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
 | P3 (Claude-Opus-4.7) | Closed | 48.1 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | P3 (Codex-GPT-5.5) | Closed | 44.2 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | P3 (Claude-Sonnet-4.6) | Closed | 40.3 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | SEQ (Claude-Opus-4.7) | Closed | 40.3 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
-| P3 (Gemini-3-Pro) | Closed | 39 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
-| PLAIN (Claude-Opus-4.7) | Closed | 39 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
-| PLAIN (Codex-GPT-5.5) | Closed | 36.4 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
-| PLAIN (Claude-Sonnet-4.6) | Closed | 35.1 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
-| SEQ (Codex-GPT-5.5) | Closed | 33.8 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
-| PLAIN (Gemini-3-Pro) | Closed | 33.8 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
-| SEQ (Claude-Sonnet-4.6) | Closed | 32.5 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
-| SEQ (Gemini-3-Pro) | Closed | 31.2 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | GPT-OSS-120B | Open | 14.29 | — | 10 | — | Generate + repair | 2026-12-12 | [AlgoVeri](https://arxiv.org/abs/2602.09464) |
 | GPT-5.3 Codex | Closed | 11.69 | — | 1 | — | Generate + repair | 2026-12-12 | [AlgoVeri](https://arxiv.org/abs/2602.09464) |
 | Gemini-3 Flash (gemini-3-flash-preview) | Closed | 7.79 | — | 1 | — | Generate + repair | 2026-12-12 | [AlgoVeri](https://arxiv.org/abs/2602.09464) |
 | GPT-OSS-120B | Open | 7.01 | — | 1 | — | Generate + repair | 2026-12-12 | [AlgoVeri](https://arxiv.org/abs/2602.09464) |
 | Qwen3-235B-A22B-Instruct-2507 | Open | 6.49 | — | 10 | — | Generate + repair | 2026-12-12 | [AlgoVeri](https://arxiv.org/abs/2602.09464) |
-| Devstral-2-123B-Instruct-2512 | Open | 6.49 | — | 10 | — | Generate + repair | 2026-12-12 | [AlgoVeri](https://arxiv.org/abs/2602.09464) |
-| GPT-5 mini (gpt-5-mini-2025-08-07) | Closed | 5.19 | — | 1 | — | Generate + repair | 2026-12-12 | [AlgoVeri](https://arxiv.org/abs/2602.09464) |
-| Qwen3-Next-80B-A3B-Thinking | Open | 5.19 | — | 10 | — | Generate + repair | 2026-12-12 | [AlgoVeri](https://arxiv.org/abs/2602.09464) |
 | Qwen3-235B-A22B-Instruct-2507 | Open | 3.77 | — | 1 | — | Generate + repair | 2026-12-12 | [AlgoVeri](https://arxiv.org/abs/2602.09464) |
-| Qwen3-Next-80B-A3B-Thinking | Open | 3.51 | — | 1 | — | Generate + repair | 2026-12-12 | [AlgoVeri](https://arxiv.org/abs/2602.09464) |
-| Devstral-2-123B-Instruct-2512 | Open | 3.38 | — | 1 | — | Generate + repair | 2026-12-12 | [AlgoVeri](https://arxiv.org/abs/2602.09464) |
 
 ### AlgoVeri · proof only, generated code
 
@@ -1383,8 +1444,15 @@ The Lean track of NTP4VC: 600 verification conditions from real programs.
 
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| EasyProver (Anthropic Fable-5) | Closed | 99.5 | 597/600 | 1 | — | Agent | 2026-12-12 | [EasyProver paper: Scaling Lean Theorem Pro…](https://arxiv.org/abs/2610.38174) |
+| Claude Code (Claude Opus 5, high effort) | Closed | 98.17 | 589/600 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (Claude Opus 5, high effort) | Closed | 98.17 | 589/600 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Claude Code (Claude Fable 5, high effort) | Closed | 98.17 | 589/600 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (Claude Fable 5, high effort) | Closed | 98 | 588/600 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Codex (GPT-5.6 Sol, high effort) | Closed | 98 | 588/600 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (GPT-5.6 Sol, high effort) | Closed | 98 | 588/600 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
+| Maestro (Claude Opus 4.8, high effort) | Closed | 97.67 | 586/600 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
 | Eureka (DeepSeek-V4.1-Flash) | Open | 97.5 | 585/600 | — | — | Agent | 2026-12-12 | [Eureka](https://arxiv.org/abs/2611.41292) |
+| Claude Code (Claude Opus 4.8, high effort) | Closed | 95.67 | 574/600 | 1 | — | Agent | 2026-12-12 | [Maestro: Agentic Formal Proof Development …](https://arxiv.org/abs/2610.25920) |
 | DeepSeek-Prover-V2-671B | Open | 3 | — | 8 | 32k | Whole proof | 2026-12-12 | [NTP4VC](https://arxiv.org/abs/2601.18944) |
 | DeepSeek-Prover-V2-671B | Open | 2.17 | — | 4 | 32k | Whole proof | 2026-12-12 | [NTP4VC](https://arxiv.org/abs/2601.18944) |
 | Goedel-Prover-V2-32B | Open | 2.17 | — | 8 | 32k | Whole proof | 2026-12-12 | [NTP4VC](https://arxiv.org/abs/2601.18944) |
@@ -1553,6 +1621,16 @@ Theorems that depend on their surrounding project context, from [miniCTX](https:
 | State-tactic prompting (Llemma-7b) | Open | 14.58 | — | — | — | Tree search | 2026-12-12 | [miniCTX](https://arxiv.org/abs/2408.03350) |
 | GPT-4o (full proof) | Closed | 11.72 | — | 8 | — | Whole proof | 2026-12-12 | [miniCTX](https://arxiv.org/abs/2408.03350) |
 
+### miniCTX-v2
+
+The newer miniCTX release: theorems from real projects added after the models’ training cutoff. Recent results report this version rather than v1.
+
+| System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Compiler-guided adaptive proof search (Gemini-2.5-Flash + DeepSeek-Prover-V2-7B) | Closed | 52.86 | — | — | — | Whole proof | 2026-12-12 | [Compiler-Guided Adaptive Proof Search](https://arxiv.org/abs/2608.18084) |
+| DeepSeek-Prover-V2-7B | Open | 46.72 | — | 16 | — | Whole proof | 2026-12-12 | [Compiler-Guided Adaptive Proof Search](https://arxiv.org/abs/2608.18084) |
+| Gemini-2.5-Flash | Closed | 44.18 | — | 16 | — | Whole proof | 2026-12-12 | [Compiler-Guided Adaptive Proof Search](https://arxiv.org/abs/2608.18084) |
+
 ### Lean4Commit0
 
 Implement and verify 108 Lean libraries from scratch.
@@ -1565,6 +1643,7 @@ Implement and verify 108 Lean libraries from scratch.
 | SEQ (Claude-Opus-4.7) | Closed | 17.6 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | P3 (Gemini-3-Pro) | Closed | 15.7 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | PLAIN (Claude-Opus-4.7) | Closed | 13.9 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
+| Plan-Seq (Claude-Opus-4.7) | Closed | 13.9 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | SEQ (Codex-GPT-5.5) | Closed | 13 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | SEQ (Claude-Sonnet-4.6) | Closed | 13 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
 | PLAIN (Codex-GPT-5.5) | Closed | 11.1 | — | 1 | — | Agent | 2026-12-12 | [P^3](https://arxiv.org/abs/2608.09277) |
@@ -1582,18 +1661,18 @@ BEq+ counts a generated statement only when it is provably equivalent to the ref
 
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| GPT-4o | Closed | 23.4 | — | 50 | — | 12-shot prompting + type-check filter + Self-BLEU selection | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
+| GPT-4o | Closed | 23.4 | — | — | — | Best of 50 samples, picked by a filter | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | GPT-4o | Closed | 18.5 | — | 1 | — | 12-shot prompting | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
-| Llemma-7B | Open | 17.9 | — | 50 | — | 12-shot prompting + type-check filter + Self-BLEU selection | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
+| Llemma-7B | Open | 17.9 | — | — | — | Best of 50 samples, picked by a filter | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | GPT-4-Turbo | Closed | 16.8 | — | 1 | — | 12-shot prompting | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
-| Llemma-34B | Open | 14.7 | — | 50 | — | 12-shot prompting + type-check filter + Self-BLEU selection | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
-| Llemma-7B (fine-tuned on Lean Workbook) | — | 10.2 | — | 50 | — | fine-tuned + type-check filter + Self-BLEU selection | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
-| Llama3-8B | Open | 9.2 | — | 50 | — | 12-shot prompting + type-check filter + Self-BLEU selection | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
-| Llemma-7B (fine-tuned on MMA) | — | 8.1 | — | 50 | — | fine-tuned + type-check filter + Self-BLEU selection | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
+| Llemma-34B | Open | 14.7 | — | — | — | Best of 50 samples, picked by a filter | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
+| Llemma-7B (fine-tuned on Lean Workbook) | — | 10.2 | — | — | — | Best of 50 samples, picked by a filter | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
+| Llama3-8B | Open | 9.2 | — | — | — | Best of 50 samples, picked by a filter | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
+| Llemma-7B (fine-tuned on MMA) | — | 8.1 | — | — | — | Best of 50 samples, picked by a filter | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | Llemma-34B | Open | 7.1 | — | 1 | — | 12-shot prompting | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | Llemma-7B (fine-tuned on Lean Workbook) | — | 6.5 | — | 1 | — | fine-tuned, greedy | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | Llemma-7B | Open | 6.5 | — | 1 | — | 12-shot prompting | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
-| Llama3-8B (fine-tuned on MMA) | — | 4.3 | — | 50 | — | fine-tuned + type-check filter + Self-BLEU selection | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
+| Llama3-8B (fine-tuned on MMA) | — | 4.3 | — | — | — | Best of 50 samples, picked by a filter | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | Llama3-8B | Open | 3.3 | — | 1 | — | 12-shot prompting | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | Llemma-7B (fine-tuned on MMA) | — | 1.1 | — | 1 | — | fine-tuned, greedy | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | Llama3-8B (fine-tuned on MMA) | — | 0.5 | — | 1 | — | fine-tuned, greedy | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
@@ -1604,13 +1683,13 @@ The same BEq+ check on 619 statements taken from real Lean research projects ([R
 
 | System | Weights | Score (%) | Solved | pass@k | Max tokens per attempt | Method | Checked | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Llemma-34B | Open | 33.4 | — | 50 | — | in-file context prompt (proofs removed) + type-check filter  | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
-| GPT-4o | Closed | 31.6 | — | 50 | — | in-file context prompt (proofs removed) + type-check filter  | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
+| Llemma-34B | Open | 33.4 | — | — | — | Best of 50 samples, picked by a filter | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
+| GPT-4o | Closed | 31.6 | — | — | — | Best of 50 samples, picked by a filter | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | Llemma-34B | Open | 30.3 | — | 1 | — | in-file context prompt, proofs removed | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
-| Llemma-7B | Open | 28.8 | — | 50 | — | in-file context prompt (proofs removed) + type-check filter  | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
+| Llemma-7B | Open | 28.8 | — | — | — | Best of 50 samples, picked by a filter | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | GPT-4o | Closed | 24.56 | — | 1 | — | in-file context prompt, proofs removed | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | Llemma-7B | Open | 24.16 | — | 1 | — | in-file context prompt, proofs removed | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
-| Llama3-8B | Open | 23.9 | — | 50 | — | in-file context prompt (proofs removed) + type-check filter  | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
+| Llama3-8B | Open | 23.9 | — | — | — | Best of 50 samples, picked by a filter | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | Llemma-7B (fine-tuned on Lean Workbook) | — | 23.55 | — | 1 | — | in-file context prompt, proofs removed, fine-tuned | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | Llemma-7B (fine-tuned on MMA) | — | 22.63 | — | 1 | — | in-file context prompt, proofs removed, fine-tuned | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |
 | Llama3-8B | Open | 20.29 | — | 1 | — | in-file context prompt, proofs removed | 2026-12-12 | [Poiroux et al.](https://arxiv.org/abs/2406.07222) |

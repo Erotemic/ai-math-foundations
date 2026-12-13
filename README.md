@@ -2,7 +2,7 @@
 
 [Website](https://robertboy18.github.io/ai-math-foundations/) · [Lean leaderboard](https://robertboy18.github.io/ai-math-foundations/leaderboard.html) · [Contribute](CONTRIBUTING.md)
 
-A collection of Lean resources: libraries across fields, tools, models, data, benchmarks and reported results.
+A shared collection of resources for formal verification, theory and quantifying what AI can do, across mathematics, physics, computer science and the sciences: Lean libraries by field, other proof assistants, tools, models, data, benchmark results, and the teams and companies working on this.
 
 | Topic | What's in here |
 | --- | --- |
@@ -16,6 +16,9 @@ A collection of Lean resources: libraries across fields, tools, models, data, be
 | [Open models](models/README.md) | Lean provers, step provers, formalizers and retrievers with checkpoint dates |
 | [Training data](datasets/README.md) | Proofs, agent trajectories and statement pairs |
 | [Libraries by field](libraries/README.md) | Lean libraries across mathematics, science and computer science |
+| [Other proof assistants](itp/README.md) | Rocq, Isabelle, HOL, Agda, Metamath, Dafny, Verus and more: libraries, AI tools, benchmarks |
+| [Foundations of AI](foundations/README.md) | Measuring capabilities, scaling, learning theory, interpretability and guarantees for AI |
+| [Companies and open projects](organizations/README.md) | Companies, foundations and open math projects such as SAIR Open Math OS |
 | [Leaderboard](leaderboard/README.md) | Lean results by task, attempts and token budget |
 | [Teams](teams/README.md) | expMath and SIQ teams and what they've released |
 

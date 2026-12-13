@@ -25,7 +25,7 @@ BOARD_COLUMNS = ['System', 'Weights', 'Score (%)', 'Solved', 'pass@k', 'Max toke
 RESOURCE_HEADER = 'Resource'
 # Topics shown on the Tools page, in this order. Libraries get their own page, teams go to Community.
 TOOL_TOPICS = ['lean', 'agents', 'solvers', 'autoformalization', 'informalization', 'verification', 'evaluation',
-               'models', 'datasets']
+               'models', 'datasets', 'itp']
 
 
 # ----------------------------------------------------------------------------------------------- checks and parsing
@@ -167,8 +167,9 @@ def load():
                 target = (path.parent / url.split('#')[0])
                 check(target.is_file() and target.resolve().is_relative_to(ROOT), url)
     check(all(data[k] for k in ('resources', 'boards')), 'Missing tables')
-    for t in TOOL_TOPICS + ['libraries', 'teams']:
-        check(t in data['topics'], 'Missing topic ' + t)
+    for t in TOOL_TOPICS + ['libraries', 'teams', 'foundations', 'organizations']:
+        if t not in data['topics']:
+            print('note: topic %s has no table yet' % t)
     return data
 
 
@@ -206,8 +207,8 @@ def plural(n, word):
     return '%d %s' % (n, word[:-1] + 'ies' if word.endswith('y') and word[-2] not in 'aeiou' else word + 's')
 
 
-NAV = [('index.html', 'Overview'), ('leaderboard.html', 'Leaderboard'), ('domains.html', 'Lean by domain'),
-       ('tools.html', 'Tools and data'), ('community.html', 'Teams')]
+NAV = [('index.html', 'Overview'), ('leaderboard.html', 'Leaderboard'), ('domains.html', 'Libraries'),
+       ('tools.html', 'Tools'), ('foundations.html', 'Foundations'), ('community.html', 'Teams')]
 
 
 def logo():
@@ -648,25 +649,16 @@ def overview_figure(data, colors):
 def index_page(data, colors):
     lead = f'''<section class="hero"><div class="wrap heroin">{torus()}
 <h1>AI Math Foundations</h1>
-<p class="lede">A collection of Lean resources: libraries across fields, tools, models, data, benchmarks and reported
-results.</p>
+<p class="lede">A shared collection of resources for formal verification, theory and quantifying what AI can do,
+across mathematics, physics, computer science and the sciences.</p>
 </div></section>'''
-    cards = [
-        ('leaderboard.html', 'leaderboard', 'Leaderboard', 'Reported results by benchmark, attempts and token budget.'),
-        ('domains.html', 'resources/libraries', 'Lean by domain', 'Libraries from number theory to physics, cryptography and machine learning.'),
-        ('tools.html', 'resources', 'Tools', 'Learning Lean, agents, solvers, autoformalization and verified code.'),
-        ('tools.html#models', 'resources/models', 'Models and data', 'Open provers, formalizers and training sets.'),
-        ('community.html', 'community', 'Teams', 'Groups working on AI and mathematics, and what they have released.'),
-    ]
-    card_html = ''.join('<a class="card" id="%s" href="%s"><h3>%s</h3><p>%s</p><span class="go">Open →</span></a>' % (
-        esc(i), href, esc(t), esc(d)) for href, i, t, d in cards)
-    body = f'''<section class="cards">{card_html}</section>
-<section class="fig"><h2>Where things stand</h2>
-<figure>{overview_figure(data, colors)}
-<figcaption><b>Figure 1.</b> Best reported result for each benchmark setting on the {a('leaderboard.html', 'leaderboard')},
-grouped by kind of task, with the system and number of attempts on the right. Settings differ in attempts, tokens,
-tools and statement versions, so compare within a benchmark on the leaderboard rather than across this figure.
-Autoformalization scores use each paper's own judge.</figcaption></figure></section>'''
+    body = '''<section class="intro"><p>Things are moving fast. Every few weeks there's a new prover, a new benchmark, a new library
+or a new result about what models can and can't do, and it's surprisingly easy to spend a month building something
+another group already released. This collects those resources in one place: formal verification in Lean and other
+proof assistants, libraries for every field we could find, the theory behind AI, and ways to measure what it can do. The hope is that we all learn from each other and don't duplicate work.</p>
+<p>Every entry links to someone's code, model, data or paper, with a line on what it's good for and, where it matters,
+one thing to check first. If you've built or found something useful, please add it! Each page comes from a table in the
+<a href="%s">repository</a>, so a pull request with one row is all it takes :)</p></section>''' % REPO
     return page('index.html', 'Overview', body, lead)
 
 
@@ -770,6 +762,11 @@ def leaderboard_page(data, colors):
 <div class="controls"><div class="seg" role="group" aria-label="Matrix cells"><span>Cells</span>{mode_labels}</div>
 <div class="seg" role="group" aria-label="Chart x-axis"><span>Charts: x-axis</span><label for="x-k">Attempts (pass@k)</label><label for="x-b">Token budget</label></div>
 <nav class="jump">{''.join(nav)}<a href="leaderboard.csv">CSV</a></nav></div>
+<section class="fig"><h2 class="h2s">Where things stand</h2>
+<figure>{overview_figure(data, colors)}
+<figcaption><b>Figure 1.</b> Best reported result for each benchmark setting below, grouped by kind of task, with the
+system and number of attempts on the right. Settings differ in attempts, tokens, tools and statement versions, so
+compare within a benchmark rather than across this figure. Autoformalization scores use each paper's own judge.</figcaption></figure></section>
 <section><h2 class="h2s">All systems at a glance</h2>
 <p class="sub">The small text under a score is the k it was measured at. Pick a fixed k above to compare like with
 like.</p>{matrix}</section>
@@ -778,14 +775,15 @@ like.</p>{matrix}</section>
 
 
 def entry(r, topics=None):
-    tag = '<span class="tag %s">%s</span>' % (r['status'], r['status'])
+    tag = '' if r['status'] == 'Untracked' else '<span class="tag %s">%s</span>' % (r['status'], r['status'])
     when = a(r['ref'], r['date'], 'date') if r['date'] else ''
     where = ' · ' + esc(topics[r['topic']]) if topics else ''
+    watch = '' if r['con'] in ('—', '-') else '<p class="warn"><b>Watch out.</b> %s</p>' % md(r['con'])
     team = r['team']
     if team.startswith(r['name']):
         team = team[len(r['name']):].lstrip(' ·') or ''
     return (f'<div class="entry"><div class="who">{a(r["url"], r["name"], "name")}<span class="sub">{esc(team)}{where}</span></div>'
-            f'<div class="what"><p>{md(r["pro"])}</p><p class="warn"><b>Watch out.</b> {md(r["con"])}</p></div>'
+            f'<div class="what"><p>{md(r["pro"])}</p>{watch}</div>'
             f'<div class="when">{tag}{when}</div></div>')
 
 
@@ -843,7 +841,7 @@ def sectioned(rows, topics=None):
 def tools_page(data):
     res = data['resources']
     side, blocks = [], []
-    for t in TOOL_TOPICS:
+    for t in [t for t in TOOL_TOPICS if t in data['topics']]:
         rs = [r for r in res if r['topic'] == t]
         side.append('<a href="#%s">%s</a>' % (t, esc(data['topics'][t])))
         blocks.append('<section class="topic" id="%s"><div class="divider"><h2>%s</h2></div>%s</section>' % (
@@ -852,19 +850,28 @@ def tools_page(data):
 <div class="split"><aside class="side"><div class="label">Topics</div>{''.join(side)}
 <div class="legend"><span class="tag Recent">Recent</span> commit within 90 days<br><span class="tag Quiet">Quiet</span> older,
 may be finished<br><span class="tag Archived">Archived</span> GitHub’s flag<br><span class="tag Hub">Hub</span> Hugging Face
-update date<br><span class="tag Untracked">Untracked</span> no repository signal</div></aside>
+update date</div></aside>
 <div>{''.join(blocks)}</div></div>'''
     return page('tools.html', 'Tools, models and data', body)
 
 
 def community_page(data):
     teams = [r for r in data['resources'] if r['topic'] == 'teams']
-    body = f'''<div class="pagehead"><h1>Teams</h1></div>
-<section id="teams">{sectioned(teams)}</section>
+    orgs = [r for r in data['resources'] if r['topic'] == 'organizations']
+    body = f'''<div class="pagehead"><h1>Teams, companies and open projects</h1></div>
+<section id="teams"><div class="divider"><h2>Program teams</h2></div>{sectioned(teams)}</section>
+{'<section id="organizations"><div class="divider"><h2>Companies, foundations and open projects</h2></div>' + sectioned(orgs) + '</section>' if orgs else ''}
 <section id="contribute"><div class="divider"><h2>Contributing</h2></div>
 <p>Every page is built from the tables in the {a(REPO, 'repository')}: add a row to the README of the matching topic
 and open a pull request. The {a(REPO + '/blob/main/CONTRIBUTING.md', 'contribution guide')} has the columns.</p></section>'''
     return page('community.html', 'Teams', body)
+
+
+def foundations_page(data):
+    rows = [r for r in data['resources'] if r['topic'] == 'foundations']
+    body = f'''<div class="pagehead"><h1>Foundations of AI</h1><p>{md(data['intro'].get('foundations', ''))}</p></div>
+{sectioned(rows) if rows else '<p class="sub">Coming soon.</p>'}'''
+    return page('foundations.html', 'Foundations of AI', body)
 
 
 def write_csv(data, dest):
@@ -891,7 +898,8 @@ def build():
     shutil.copy(SITE / 'style.css', dest / 'style.css')
     shutil.copytree(SITE / 'fonts', dest / 'fonts')
     pages = dict(index=index_page(data, colors), leaderboard=leaderboard_page(data, colors),
-                 domains=domains_page(data), tools=tools_page(data), community=community_page(data))
+                 domains=domains_page(data), tools=tools_page(data), community=community_page(data),
+                 foundations=foundations_page(data))
     for name, text in pages.items():
         check('<script' not in text.lower(), 'Pages must not contain scripts')
         (dest / (name + '.html')).write_text(text)
