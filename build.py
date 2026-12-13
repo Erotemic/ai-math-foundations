@@ -207,7 +207,7 @@ def plural(n, word):
 
 
 NAV = [('index.html', 'Overview'), ('leaderboard.html', 'Leaderboard'), ('domains.html', 'Lean by domain'),
-       ('tools.html', 'Tools and data'), ('community.html', 'Community')]
+       ('tools.html', 'Tools and data'), ('community.html', 'Teams')]
 
 
 def logo():
@@ -646,57 +646,27 @@ def overview_figure(data, colors):
 
 
 def index_page(data, colors):
-    res = data['resources']
-    uniq = {r['url'] for r in res}
-    libs = [r for r in res if r['topic'] == 'libraries']
-    domains = sorted({r['section'] for r in libs if r['section']})
-    scores = sum(len(b['results']) for b in data['boards'])
-    recent = sorted([r for r in res if r['date'] and r['status'] != 'Hub'], key=lambda r: r['date'], reverse=True)
-    recent_seen, recent_rows = set(), []
-    for r in recent:
-        if r['url'] not in recent_seen:
-            recent_seen.add(r['url'])
-            recent_rows.append(r)
-    lead = f'''<section class="hero"><div class="wrap heroin">{torus()}<div class="kicker">DARPA SIQ × expMath</div>
+    lead = f'''<section class="hero"><div class="wrap heroin">{torus()}
 <h1>AI Math Foundations</h1>
-<p class="lede">Lean tools, libraries across domains, open models and reported results, collected in one place for the
-SIQ and expMath teams.</p>
-<div class="stats">{stat(len(uniq), 'resources')}{stat(len(domains), 'Lean domains')}{stat(len(data['boards']), 'benchmark settings')}{stat(scores, 'reported results')}</div>
+<p class="lede">A collection of Lean resources: libraries across fields, tools, models, data, benchmarks and reported
+results.</p>
 </div></section>'''
     cards = [
-        ('leaderboard.html', 'leaderboard', 'Leaderboard',
-         '%s on %s, grouped into %s. Plot against attempts or against tokens.' % (
-             plural(scores, 'result'), plural(len({b['name'].split(' · ')[0] for b in data['boards']}), 'benchmark'),
-             ', '.join(g['name'].lower() for g in data['groups']))),
-        ('domains.html', 'resources/libraries', 'Lean by domain',
-         '%s in %s, from number theory to physics, cryptography and machine learning.' % (
-             plural(len({r['url'] for r in libs}), 'library'), plural(len(domains), 'domain'))),
-        ('tools.html', 'resources', 'Tools, models and data',
-         'Agent harnesses, search, solvers, autoformalization, verified code, benchmarks, open weights and training sets.'),
-        ('tools.html#models', 'resources/models', 'Open models',
-         '%s with checkpoint dates and licenses.' % plural(len([r for r in res if r['topic'] == 'models']), 'checkpoint')),
-        ('community.html', 'community', 'Community',
-         'The expMath and SIQ teams and what they have released.'),
+        ('leaderboard.html', 'leaderboard', 'Leaderboard', 'Reported results by benchmark, attempts and token budget.'),
+        ('domains.html', 'resources/libraries', 'Lean by domain', 'Libraries from number theory to physics, cryptography and machine learning.'),
+        ('tools.html', 'resources', 'Tools', 'Learning Lean, agents, solvers, autoformalization and verified code.'),
+        ('tools.html#models', 'resources/models', 'Models and data', 'Open provers, formalizers and training sets.'),
+        ('community.html', 'community', 'Teams', 'Groups working on AI and mathematics, and what they have released.'),
     ]
     card_html = ''.join('<a class="card" id="%s" href="%s"><h3>%s</h3><p>%s</p><span class="go">Open →</span></a>' % (
         esc(i), href, esc(t), esc(d)) for href, i, t, d in cards)
-    body = f'''<section class="intro"><p>A lot of us are working on similar problems and often only find out at a
-workshop that someone else has already built exactly what we needed. It'd be great to have one place where we can see
-what everyone's building and who's using what :)</p>
-<p>Everything here is a link to someone's code, model, paper or result, with a line on what it's good for and one
-thing to check before depending on it. Please add things! Every page is built from the tables in the
-{a(REPO, 'repository')}, so a pull request with a new row is all it takes.</p></section>
-<section class="cards">{card_html}</section>
+    body = f'''<section class="cards">{card_html}</section>
 <section class="fig"><h2>Where things stand</h2>
 <figure>{overview_figure(data, colors)}
 <figcaption><b>Figure 1.</b> Best reported result for each benchmark setting on the {a('leaderboard.html', 'leaderboard')},
 grouped by kind of task, with the system and number of attempts on the right. Settings differ in attempts, tokens,
 tools and statement versions, so compare within a benchmark on the leaderboard rather than across this figure.
-Autoformalization scores use each paper's own judge.</figcaption></figure></section>
-<section><h2>Recently active</h2><div class="recent">{''.join(
-        '<div><a href="%s">%s</a><span>%s · %s</span></div>' % (esc(r['url']), esc(r['name']), esc(data['topics'][r['topic']]),
-                                                               a(r['ref'], r['date'])) for r in recent_rows[:12])}</div>
-</section>'''
+Autoformalization scores use each paper's own judge.</figcaption></figure></section>'''
     return page('index.html', 'Overview', body, lead)
 
 
@@ -780,7 +750,7 @@ def leaderboard_page(data, colors):
         gb = [b for b in boards if b['group'] == g['id']]
         if not gb:
             continue
-        nav.append('<a href="#%s">%s <small>%d</small></a>' % (g['id'], esc(g['name']), len(gb)))
+        nav.append('<a href="#%s">%s</a>' % (g['id'], esc(g['name'])))
         cards = []
         for b in gb:
             fig += 1
@@ -788,26 +758,21 @@ def leaderboard_page(data, colors):
             table = board_table(b)
             ksum = sorted({r['k'] for r in b['results'] if r['k']})
             cards.append(f'''<article class="board" id="{b['id']}"><div class="bh"><h3>{esc(b['name'])}</h3>
-<span class="sub">{plural(len(b['results']), 'result')} · {plural(len({r['system'] for r in b['results']}), 'system')} · checked {max(r['checked'] for r in b['results'])}</span></div>
+</div>
 <p class="desc">{md(b['desc'])}</p>
 <figure><div class="view view-k">{vk}</div><div class="view view-b">{vb}</div>
 <figcaption><b>Figure {fig}.</b> {esc(b['name'])}. <span class="cap-k">{esc(ck)}</span>
 <span class="cap-b">{esc(cb)}</span> Hover a mark for the exact row and its source.</figcaption></figure>
 <details><summary>Exact numbers and sources</summary>{table}</details></article>''')
-        secs.append(f'''<section class="group" id="{g['id']}"><div class="divider"><h2>{esc(g['name'])}</h2>
-<span>{plural(len(gb), 'setting')}</span></div><p class="gintro">{md(g['intro'])}</p>{''.join(cards)}</section>''')
-    intro = md(data['intro']['leaderboard'])
-    body = f'''{radios}<div class="pagehead"><h1>Lean leaderboard</h1>
-<p>{intro}</p>
-<p class="sub">{plural(scores, 'reported result')} on {plural(len(boards), 'benchmark setting')}.
-{a('leaderboard.csv', 'Download everything as CSV')} · {a(REPO + '/edit/main/leaderboard/README.md', 'Add a result')}</p></div>
+        secs.append(f'''<section class="group" id="{g['id']}"><div class="divider"><h2>{esc(g['name'])}</h2></div>
+<p class="gintro">{md(g['intro'])}</p>{''.join(cards)}</section>''')
+    body = f'''{radios}<div class="pagehead"><h1>Lean leaderboard</h1></div>
 <div class="controls"><div class="seg" role="group" aria-label="Matrix cells"><span>Cells</span>{mode_labels}</div>
 <div class="seg" role="group" aria-label="Chart x-axis"><span>Charts: x-axis</span><label for="x-k">Attempts (pass@k)</label><label for="x-b">Token budget</label></div>
-<nav class="jump">{''.join(nav)}</nav></div>
+<nav class="jump">{''.join(nav)}<a href="leaderboard.csv">CSV</a></nav></div>
 <section><h2 class="h2s">All systems at a glance</h2>
-<p class="sub">Columns are the proving benchmarks with at least six systems, rows the systems on at least three of
-them plus the leader of each. The small text under a score is the k it was measured at. Thick rules separate the groups. Pick a
-fixed k above to compare like with like; a dot means no result at that k.</p>{matrix}</section>
+<p class="sub">The small text under a score is the k it was measured at. Pick a fixed k above to compare like with
+like.</p>{matrix}</section>
 {''.join(secs)}'''
     return page('leaderboard.html', 'Leaderboard', body)
 
@@ -843,21 +808,19 @@ def domains_page(data):
         t = []
         for x in doms:
             rs = [r for r in libs if r['section'] == x]
-            t.append('<a class="tile" href="#%s"><b>%s</b><span>%s</span><small>%s</small></a>' % (
-                slug(x), esc(x.split(' · ', 1)[1]), plural(len(rs), 'project'),
+            t.append('<a class="tile" href="#%s"><b>%s</b><small>%s</small></a>' % (
+                slug(x), esc(x.split(' · ', 1)[1]),
                 esc(', '.join(r['name'] for r in rs[:3]) + (' …' if len(rs) > 3 else ''))))
-        tiles.append('<div class="tgroup"><div class="tglabel">%s <span>%d</span></div><div class="tiles">%s</div></div>' % (
-            esc(g), n, ''.join(t)))
+        tiles.append('<div class="tgroup"><div class="tglabel">%s</div><div class="tiles">%s</div></div>' % (
+            esc(g), ''.join(t)))
         body = []
         for x in doms:
             rs = [r for r in libs if r['section'] == x]
-            body.append('<h3 class="sech" id="%s">%s <span>%d</span></h3>%s' % (
-                slug(x), esc(x.split(' · ', 1)[1]), len(rs), ''.join(entry(r) for r in rs)))
-        blocks.append('<section class="domain" id="%s"><div class="divider"><h2>%s</h2><span>%s in %s</span></div>%s</section>' % (
-            slug(g), esc(g), plural(n, 'project'), plural(len(doms), 'domain'), ''.join(body)))
-    body = f'''<div class="pagehead"><h1>Lean by domain</h1><p>{md(data['intro']['libraries'])}</p>
-<p class="sub">{plural(len(libs), 'library')} in {plural(len(sections), 'domain')} · activity checked {data['dates']['libraries']} ·
-{a(REPO + '/edit/main/libraries/README.md', 'Add a library')}</p></div>
+            body.append('<h3 class="sech" id="%s">%s</h3>%s' % (
+                slug(x), esc(x.split(' · ', 1)[1]), ''.join(entry(r) for r in rs)))
+        blocks.append('<section class="domain" id="%s"><div class="divider"><h2>%s</h2></div>%s</section>' % (
+            slug(g), esc(g), ''.join(body)))
+    body = f'''<div class="pagehead"><h1>Lean by domain</h1></div>
 {''.join(tiles)}{''.join(blocks)}'''
     return page('domains.html', 'Lean by domain', body)
 
@@ -872,7 +835,7 @@ def sectioned(rows, topics=None):
     for sec in order:
         rs = [r for r in rows if r['section'] == sec]
         if sec:
-            out.append('<h3 class="sech">%s <span>%d</span></h3>' % (esc(sec), len(rs)))
+            out.append('<h3 class="sech">%s</h3>' % esc(sec))
         out.append(''.join(entry(r, topics) for r in rs))
     return ''.join(out)
 
@@ -882,14 +845,10 @@ def tools_page(data):
     side, blocks = [], []
     for t in TOOL_TOPICS:
         rs = [r for r in res if r['topic'] == t]
-        side.append('<a href="#%s">%s <small>%d</small></a>' % (t, esc(data['topics'][t]), len(rs)))
-        blocks.append(
-            '<section class="topic" id="%s"><div class="divider"><h2>%s</h2><span>%s · checked %s · %s</span></div>'
-            '<p class="gintro">%s</p>%s</section>' % (
-                t, esc(data['topics'][t]), plural(len(rs), 'entry'), data['dates'][t],
-                a(REPO + '/edit/main/%s/README.md' % t, 'edit'), md(data['intro'][t]), sectioned(rs)))
-    body = f'''<div class="pagehead"><h1>Tools, models and data</h1>
-<p>Everything except the domain libraries, by topic. Each row says what it's good for and one thing to check first.</p></div>
+        side.append('<a href="#%s">%s</a>' % (t, esc(data['topics'][t])))
+        blocks.append('<section class="topic" id="%s"><div class="divider"><h2>%s</h2></div>%s</section>' % (
+            t, esc(data['topics'][t]), sectioned(rs)))
+    body = f'''<div class="pagehead"><h1>Tools, models and data</h1></div>
 <div class="split"><aside class="side"><div class="label">Topics</div>{''.join(side)}
 <div class="legend"><span class="tag Recent">Recent</span> commit within 90 days<br><span class="tag Quiet">Quiet</span> older,
 may be finished<br><span class="tag Archived">Archived</span> GitHub’s flag<br><span class="tag Hub">Hub</span> Hugging Face
@@ -900,18 +859,12 @@ update date<br><span class="tag Untracked">Untracked</span> no repository signal
 
 def community_page(data):
     teams = [r for r in data['resources'] if r['topic'] == 'teams']
-    body = f'''<div class="pagehead"><h1>Community</h1><p>If you're on one of the teams, it'd be great if you could add what
-you're working on and one thing you'd love help with. Please get your students and postdocs involved too :)</p></div>
-<section id="teams"><div class="divider"><h2>{esc(data['topics']['teams'])}</h2><span>{a(REPO + '/edit/main/teams/README.md', 'add your team')}</span></div>
-<p class="gintro">{md(data['intro']['teams'])}</p>{sectioned(teams)}</section>
+    body = f'''<div class="pagehead"><h1>Teams</h1></div>
+<section id="teams">{sectioned(teams)}</section>
 <section id="contribute"><div class="divider"><h2>Contributing</h2></div>
-<p>Every page is generated from the tables in the repository. To add a tool or library, edit the README of its topic
-and copy a row: link, team, what it's useful for, one thing to watch out for, and the last commit. To add a result,
-copy a row in the matching benchmark of the {a(REPO + '/blob/main/leaderboard/README.md', 'leaderboard')} with the
-score, solved count, k, the maximum tokens per attempt if the source gives it, and a direct link to the table.
-A materially different protocol (another split, statement version or tool access) gets its own section.</p>
-<p>{a(REPO + '/blob/main/CONTRIBUTING.md', 'Read the contribution guide')} · {a(REPO + '/pulls', 'Open pull requests')}</p></section>'''
-    return page('community.html', 'Community', body)
+<p>Every page is built from the tables in the {a(REPO, 'repository')}: add a row to the README of the matching topic
+and open a pull request. The {a(REPO + '/blob/main/CONTRIBUTING.md', 'contribution guide')} has the columns.</p></section>'''
+    return page('community.html', 'Teams', body)
 
 
 def write_csv(data, dest):

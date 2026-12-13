@@ -1,10 +1,8 @@
 # AI Math Foundations
 
-[Website](https://robertboy18.github.io/ai-math-foundations/) · [Lean leaderboard](https://robertboy18.github.io/ai-math-foundations/#leaderboard) · [Contribute](CONTRIBUTING.md)
+[Website](https://robertboy18.github.io/ai-math-foundations/) · [Lean leaderboard](https://robertboy18.github.io/ai-math-foundations/leaderboard.html) · [Contribute](CONTRIBUTING.md)
 
-A collection of Lean tools, libraries and resources for the [SIQ](https://www.darpa.mil/research/programs/siq-super-intelligence-quantified) and [expMath](https://www.darpa.mil/research/programs/expmath-exponential-mathematics) teams.
-
-A lot of us are working on similar problems and often only find out at a workshop that someone else has already built exactly what we needed. It'd be great to have one place where we can see what everyone's building and who's using what :)
+A collection of Lean resources: libraries across fields, tools, models, data, benchmarks and reported results.
 
 | Topic | What's in here |
 | --- | --- |
@@ -21,9 +19,4 @@ A lot of us are working on similar problems and often only find out at a worksho
 | [Leaderboard](leaderboard/README.md) | Lean results by task, attempts and token budget |
 | [Teams](teams/README.md) | expMath and SIQ teams and what they've released |
 
-**Please add things!** [Open a PR](CONTRIBUTING.md) with a row in the relevant README. Tell us who built it, where it helps and one thing you wish you'd known before trying it. Small scripts and things you're still working on are very welcome too. If something moves or stops working, please update the row or open an issue.
-
-We've included resources from the broader community too. The team column credits the project or maintainer and doesn't imply program funding.
-
-
-**How current is this?** Hub dates show the most recent Hugging Face update we checked. The activity columns link to upstream commits. GitHub marks archived projects explicitly. A quiet repo might be a finished proof, and a recent commit might just fix a typo. Check the toolchain before depending on it. Dates on the leaderboard tell you when someone checked the source.
+To add something, [open a PR](CONTRIBUTING.md) with a row in the matching README.
