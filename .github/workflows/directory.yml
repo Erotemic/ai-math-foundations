@@ -1,0 +1,80 @@
+name: Research directory
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check tables and build site
+        run: python3 build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-directory
+          path: dist/
+          include-hidden-files: true
+  activity:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh commit dates and archive flags
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 refresh.py
+          python3 build.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*/README.md'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh upstream activity for the directory'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refreshed-directory
+          path: dist/
+          include-hidden-files: true
+  pages:
+    needs: [build, activity]
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      github.event_name != 'pull_request' && needs.build.result == 'success' &&
+      (needs.activity.result == 'success' || needs.activity.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.activity.result == 'success' && 'refreshed-directory' || 'research-directory' }}
+          path: dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
