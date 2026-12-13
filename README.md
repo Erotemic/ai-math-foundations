@@ -2,7 +2,7 @@
 
 [Website](https://robertboy18.github.io/ai-math-foundations/) · [Lean leaderboard](https://robertboy18.github.io/ai-math-foundations/leaderboard.html) · [Contribute](CONTRIBUTING.md)
 
-A shared collection of resources for formal verification, theory and quantifying what AI can do, across mathematics, physics, computer science and the sciences: Lean libraries by field, other proof assistants, tools, models, data, benchmark results, and the teams and companies working on this.
+A shared collection of resources for the DARPA expMath and SIQ teams: formal verification, theory and quantifying what AI can do, across mathematics, physics, computer science and the sciences, with Lean libraries by field, other proof assistants, tools, models, data, benchmark results, and the teams and companies working on this.
 
 | Topic | What's in here |
 | --- | --- |

@@ -650,15 +650,14 @@ def overview_figure(data, colors):
 def index_page(data, colors):
     lead = f'''<section class="hero"><div class="wrap heroin">{hero_svg()}
 <h1>AI Math Foundations</h1>
-<p class="lede">A shared collection of resources for formal verification, theory and quantifying what AI can do,
-across mathematics, physics, computer science and the sciences.</p>
+<p class="lede">A shared collection of resources for the DARPA expMath and SIQ teams: formal verification, theory
+and quantifying what AI can do, across mathematics, physics, computer science and the sciences.</p>
 </div></section>'''
     body = '''<section class="intro"><p>Things are moving fast. Every few weeks there's a new prover, a new benchmark, a new library
 or a new result about what models can and can't do, and it's surprisingly easy to spend a month building something
 another group already released. This collects those resources in one place: formal verification in Lean and other
 proof assistants, libraries for every field we could find, the theory behind AI, and ways to measure what it can do. The hope is that we all learn from each other and don't duplicate work.</p>
-<p>Every entry links to someone's code, model, data or paper, with a line on what it's good for and, where it matters,
-one thing to check first. If you've built or found something useful, please add it! Each page comes from a table in the
+<p>Every entry links to someone's code, model, data or paper, with a line on what it's good for. If you've built or found something useful, please add it! Each page comes from a table in the
 <a href="%s">repository</a>, so a pull request with one row is all it takes :)</p></section>''' % REPO
     return page('index.html', 'Overview', body, lead)
 
@@ -883,7 +882,7 @@ def entry(r, topics=None):
     tag = '' if r['status'] == 'Untracked' else '<span class="tag %s">%s</span>' % (r['status'], r['status'])
     when = a(r['ref'], r['date'], 'date') if r['date'] else ''
     where = ' · ' + esc(topics[r['topic']]) if topics else ''
-    watch = '' if r['con'] in ('—', '-') else '<p class="warn"><b>Watch out.</b> %s</p>' % md(r['con'])
+    watch = ''
     team = r['team']
     if team.startswith(r['name']):
         team = team[len(r['name']):].lstrip(' ·') or ''
