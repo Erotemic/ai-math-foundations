@@ -8,6 +8,7 @@ import html
 import io
 import json
 import math
+import random
 import re
 import shutil
 from datetime import date
@@ -647,7 +648,7 @@ def overview_figure(data, colors):
 
 
 def index_page(data, colors):
-    lead = f'''<section class="hero"><div class="wrap heroin">{torus()}
+    lead = f'''<section class="hero"><div class="wrap heroin">{hero_svg()}
 <h1>AI Math Foundations</h1>
 <p class="lede">A shared collection of resources for formal verification, theory and quantifying what AI can do,
 across mathematics, physics, computer science and the sciences.</p>
@@ -662,22 +663,126 @@ one thing to check first. If you've built or found something useful, please add 
     return page('index.html', 'Overview', body, lead)
 
 
-def torus():
+def hero_data(seed=7):
+    """Geometry of the overview animation: a flow field whose particles settle into a proof tree."""
+    rnd = random.Random(seed)
+    W, H = 600, 300
+    wells = [(150, 90, 70, 1.0), (300, 210, 80, 1.2), (470, 120, 75, 0.9), (420, 250, 60, 0.6)]
+
+    def field(x, y):
+        gx = gy = 0.0
+        for cx, cy, sg, a_ in wells:
+            e = a_ * math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * sg * sg)) / (sg * sg)
+            gx += e * (x - cx)
+            gy += e * (y - cy)
+        # descend the landscape and swirl around each basin
+        return -gx * 900 - gy * 1400, -gy * 900 + gx * 1400
+
+    def stream(x, y, steps, h=1.0):
+        pts = [(x, y)]
+        for _ in range(steps):
+            vx, vy = field(x, y)
+            n = math.hypot(vx, vy) or 1.0
+            sp = min(n, 2.4)
+            x += h * sp * vx / n
+            y += h * sp * vy / n
+            pts.append((x, y))
+        return pts
+
+    # proof tree: 16 leaves (lemmas) on the left, one theorem on the right
+    levels = [16, 8, 4, 2, 1]
+    xs = [170, 262, 350, 432, 512]
+    nodes, edges = [], []
+    for li, n in enumerate(levels):
+        for k in range(n):
+            y = 20 + (k + 0.5) * 260 / n
+            nodes.append(dict(level=li, x=xs[li], y=y))
+    start = [0]
+    for li in range(1, len(levels)):
+        start.append(start[-1] + levels[li - 1])
+    for li in range(1, len(levels)):
+        for k in range(levels[li]):
+            parent = start[li] + k
+            for c in (2 * k, 2 * k + 1):
+                edges.append((start[li - 1] + c, parent))
+    for child, parent in [(3, start[1] + 2), (9, start[1] + 3), (start[1] + 1, start[2] + 1), (start[2] + 2, start[3])]:
+        edges.append((child, parent))                       # lemmas reused elsewhere: a DAG, not only a tree
+    for nd in nodes:
+        sx, sy = rnd.uniform(20, W - 20), rnd.uniform(20, H - 20)
+        nd['flow'] = stream(sx, sy, 70)[::10]
+    dust = []
+    for _ in range(46):
+        sx, sy = rnd.uniform(0, W), rnd.uniform(0, H)
+        dust.append(dict(path=stream(sx, sy, 120)[::12], dur=rnd.uniform(9, 15), delay=-rnd.uniform(0, 15),
+                         r=rnd.uniform(1.1, 2.0)))
     lines = []
-    for j in range(72):
-        u = j * math.pi / 36
-        p = []
-        for k in range(121):
-            v = k * math.pi / 60
-            t = v + .45 * math.sin(u * 2)
-            r = 150 + 69 * math.cos(t)
-            x, y, z = r * math.cos(u), r * math.sin(u), 68 * math.sin(t) + 54 * math.cos(2 * u + .9)
-            p.append('%s%.0f %.0f' % ('L' if k else 'M', 289 + x * 1.12 + y * .17, 140 + y * .37 - z * .82 - x * .18))
-        hue = 217 + 10 * math.sin(u)
-        light = 40 + 17 * math.cos(u)
-        lines.append('<path d="%s" stroke="hsl(%.0f,70%%,%.0f%%)"/>' % (''.join(p), hue, light))
-    return ('<svg class="mesh" viewBox="0 0 570 280" aria-hidden="true"><g fill="none" stroke-width="1" opacity=".7" '
-            'transform="translate(28 32) scale(.89 .79)">%s</g></svg>' % ''.join(lines))
+    for _ in range(16):
+        sx, sy = rnd.uniform(0, W), rnd.uniform(0, H)
+        lines.append(stream(sx, sy, 160, 1.6))
+    return dict(W=W, H=H, nodes=nodes, edges=edges, dust=dust, lines=lines)
+
+
+def hero_svg():
+    """Particles drift down a flow field (training dynamics), settle into a proof DAG, edges are checked from the
+    lemmas to the theorem, and the whole thing dissolves back into the flow. CSS animation only; no script."""
+    d = hero_data()
+    T = 14
+    css, out = [], []
+    f = lambda v: '%.1f' % v
+    for pts in d['lines']:
+        out.append('<path d="M%s" class="hl"/>' % ' L'.join('%s %s' % (f(x), f(y)) for x, y in pts))
+    for i, q in enumerate(d['dust']):
+        n = len(q['path'])
+        frames = []
+        for j, (x, y) in enumerate(q['path']):
+            pct = 100 * j / (n - 1)
+            op = 0 if j in (0, n - 1) else .55
+            frames.append('%.1f%%{transform:translate(%spx,%spx);opacity:%s}' % (pct, f(x), f(y), op))
+        css.append('@keyframes d%d{%s}' % (i, ''.join(frames)))
+        out.append('<circle r="%.1f" class="hd" style="animation:d%d %.1fs linear %.1fs infinite"/>' % (
+            q['r'], i, q['dur'], q['delay']))
+    for i, (c, p_) in enumerate(d['edges']):
+        a_, b_ = d['nodes'][c], d['nodes'][p_]
+        mx = (a_['x'] + b_['x']) / 2
+        lv = a_['level']
+        t0 = 52 + 6 * lv
+        css.append('@keyframes e%d{0%%,%d%%{stroke-dashoffset:1;opacity:0}%d%%{opacity:1}%d%%{stroke-dashoffset:0;opacity:1}'
+                   '90%%{stroke-dashoffset:0;opacity:1}97%%,100%%{stroke-dashoffset:0;opacity:0}}' % (i, t0, t0 + 1, t0 + 6))
+        out.append('<path d="M%s %s C%s %s %s %s %s %s" pathLength="1" class="he" style="animation:e%d %ds linear infinite"/>' % (
+            f(a_['x']), f(a_['y']), f(mx), f(a_['y']), f(mx), f(b_['y']), f(b_['x']), f(b_['y']), i, T))
+    for i, nd in enumerate(d['nodes']):
+        fl = nd['flow']
+        frames = ['0%%{transform:translate(%spx,%spx);opacity:0}' % (f(fl[0][0]), f(fl[0][1]))]
+        for j, (x, y) in enumerate(fl[1:], 1):
+            pct = 4 + 30 * j / (len(fl) - 1)
+            frames.append('%.1f%%{transform:translate(%spx,%spx);opacity:1}' % (pct, f(x), f(y)))
+        ex, ey = fl[-1]
+        for j in range(1, 7):
+            u = j / 6
+            e = u * u * (3 - 2 * u)
+            frames.append('%.1f%%{transform:translate(%spx,%spx);opacity:1}' % (
+                34 + 18 * u, f(ex + (nd['x'] - ex) * e), f(ey + (nd['y'] - ey) * e)))
+        frames.append('90%%{transform:translate(%spx,%spx);opacity:1}' % (f(nd['x']), f(nd['y'])))
+        frames.append('97%%{transform:translate(%spx,%spx);opacity:0}' % (f(nd['x']), f(nd['y'])))
+        frames.append('100%%{transform:translate(%spx,%spx);opacity:0}' % (f(fl[0][0]), f(fl[0][1])))
+        css.append('@keyframes n%d{%s}' % (i, ''.join(frames)))
+        lv = nd['level']
+        on = 57 + 6 * lv
+        css.append('@keyframes c%d{0%%,%d%%{fill:#c7d5f3}%d%%,92%%{fill:%s}100%%{fill:#c7d5f3}}' % (
+            i, on, on + 2, '#1d3f8f' if lv == 4 else '#285ac4'))
+        r = 7 if lv == 4 else 4.6 - 0.5 * (3 - lv) if lv < 4 else 4
+        out.append('<g transform="translate(%s %s)" style="animation:n%d %ds linear infinite"><circle r="%.1f" class="hn" '
+                   'style="animation:c%d %ds linear infinite"/>%s</g>' % (
+                       f(nd['x']), f(nd['y']), i, T, r, i, T,
+                       '<circle r="7" class="hr" style="animation:ring %ds ease-out infinite"/>' % T if lv == 4 else ''))
+    css.append('@keyframes ring{0%,82%{r:7px;opacity:0}83%{opacity:.8}92%{r:26px;opacity:0}100%{r:26px;opacity:0}}')
+    style = ('<style>.hl{fill:none;stroke:#cfdaf3;stroke-width:1;opacity:.75}.hd{fill:#8fa9e3}'
+             '.he{fill:none;stroke:#285ac4;stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:0;opacity:.9}'
+             '.hn{fill:#285ac4;stroke:#fff;stroke-width:1.5}.hr{fill:none;stroke:#285ac4;stroke-width:1.5;opacity:0}'
+             + ''.join(css) +
+             '@media (prefers-reduced-motion: reduce){.hero-anim *{animation:none!important}.hd{display:none}}</style>')
+    return ('<svg class="mesh hero-anim" viewBox="0 0 %d %d" aria-hidden="true">%s%s</svg>' % (
+        d['W'], d['H'], style, ''.join(out)))
 
 
 def leaderboard_page(data, colors):
