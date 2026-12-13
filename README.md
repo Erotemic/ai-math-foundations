@@ -18,7 +18,7 @@ A shared collection of resources for formal verification, theory and quantifying
 | [Libraries by field](libraries/README.md) | Lean libraries across mathematics, science and computer science |
 | [Other proof assistants](itp/README.md) | Rocq, Isabelle, HOL, Agda, Metamath, Dafny, Verus and more: libraries, AI tools, benchmarks |
 | [Foundations of AI](foundations/README.md) | Measuring capabilities, scaling, learning theory, interpretability and guarantees for AI |
-| [Companies and open projects](organizations/README.md) | Companies, foundations and open math projects such as SAIR Open Math OS |
+| [Companies and open projects](organizations/README.md) | Various startups, companies, foundations and open math projects such as SAIR Open Math OS |
 | [Leaderboard](leaderboard/README.md) | Lean results by task, attempts and token budget |
 | [Teams](teams/README.md) | expMath and SIQ teams and what they've released |
 

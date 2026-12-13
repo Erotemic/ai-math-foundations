@@ -1,6 +1,6 @@
 # Companies, foundations and open projects
 
-Companies, non-profits and open collaborative projects working on formal mathematics and AI, with what they have made public.
+Various startups, companies, non-profits and open projects working on formal mathematics and AI, and what they have made public.
 
 ## Open math projects and frameworks
 
@@ -33,7 +33,7 @@ Companies, non-profits and open collaborative projects working on formal mathema
 | [Left to Solve](https://lefttosolve.com/) | Left to Solve | Open problem hub listing 30,139 open math problems (Erdős, OEIS, Millennium and other fronts) attacked by AI agents, with prize problems, a graveyard of failed attempts, papers written up for human readers, and physics and biology problems with verification contracts. | Some entries are claimed but not yet verified, so check each status. | — | Untracked |
 | [Integrated Explicit Analytic Number Theory network](https://www.ipam.ucla.edu/news-research/special-projects/integrated-explicit-analytic-number-theory-network/) | IPAM special project (Terence Tao) | Crowdsourced Lean formalization of explicit analytic number theory estimates (such as explicit prime number theorem bounds), with AI use allowed, coordinated through GitHub issues sized XS to XL inside the PrimeNumberTheoremAnd project. | AI use must be disclosed and the code edited to remove bloat. | — | Untracked |
 
-## Companies
+## Startups and companies
 
 | Resource | Team or maintainer | Useful for | Watch out for | Last update | Activity |
 | --- | --- | --- | --- | --- | --- |
