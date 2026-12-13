@@ -659,7 +659,8 @@ another group already released. This collects those resources in one place: form
 proof assistants, libraries for every field we could find, the theory behind AI, and ways to measure what it can do. The hope is that we all learn from each other and don't duplicate work.</p>
 <p>Every entry links to someone's code, model, data or paper, with a line on what it's good for and, where it matters,
 one thing to check first. If you've built or found something useful, please add it! Each page comes from a table in the
-<a href="%s">repository</a>, so a pull request with one row is all it takes :)</p></section>''' % REPO
+<a href="%s">repository</a>, so a pull request with one row is all it takes :)</p>
+<p class="credit">Maintained by <a href="https://www.robertj1.com/">Robert Joseph George</a>.</p></section>''' % REPO
     return page('index.html', 'Overview', body, lead)
 
 
