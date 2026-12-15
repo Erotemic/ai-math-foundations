@@ -63,7 +63,7 @@ Groups working on the expMath and SIQ programs, with a link to the code, paper o
 | [Multi-regime SciML](https://github.com/leastima/sciml_multi_regime) | Dartmouth (Yang) · SIQ | Code for the ICML 2026 study of distinct failure modes and regime-specific optimization in scientific machine learning, across PINNs, PINO, FNO, neural ODEs and a CIFAR-10 CNN. | The experiments were run on A100 GPUs, and the PINO and FNO modules first generate their training data with their own solver scripts. | [2026-08-15](https://github.com/leastima/sciml_multi_regime/commit/97e4b8586fc8e9d0e13b6a4313d0bdbd5f5a3d9b) | Quiet |
 | [OVERT](https://github.com/yixiao-huang/OVERT) | UC Berkeley (Mei) · SIQ | Over-refusal benchmark for text-to-image models: 4,600 seemingly harmful but benign prompts across nine safety categories plus 1,785 genuinely harmful prompts (OVERT-unsafe) (NeurIPS D&B 2025). | Latest commit 2025-05-28; image models only. | [2025-05-28](https://github.com/yixiao-huang/OVERT/commit/ea99f2b398b341f30a520cfa56bca10a26112c1d) | Quiet |
 
-Activity checked 2026-12-12. Recent means a commit within 90 days. Quiet projects may be stable. Archived is GitHub’s flag. Untracked means we have no repository signal.
+Activity checked 2026-12-15. Recent means a commit within 90 days. Quiet projects may be stable. Archived is GitHub’s flag. Untracked means we have no repository signal.
 
 Some project pages still use AIQ, the [earlier name for SIQ](https://www.darpa.mil/research/programs/siq-super-intelligence-quantified). See also the [expMath team list](https://www.darpa.mil/research/programs/expmath-exponential-mathematics).
 
